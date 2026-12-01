@@ -1,0 +1,142 @@
+.header-pipas {
+  border-bottom: 1px solid #e5e7eb;
+
+  ion-toolbar {
+    --background: #ffffff;
+    --color: #2b2b2b;
+    --min-height: 56px;
+  }
+
+  .titulo-header {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-align: left;
+    padding-inline-start: 16px;
+  }
+}
+
+ion-content {
+  --background: #ffffff;
+}
+
+.contenedor-inicio {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 12px 6px 24px;
+}
+
+.saludo-usuario {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2b2b2b;
+  margin: 6px 0 24px;
+}
+
+.subtitulo-seccion {
+  font-size: 16px;
+  font-weight: 800;
+  color: #2b2b2b;
+  margin: 0 0 14px;
+}
+
+.card-solicitar {
+  background: #2396bd;
+  border-radius: 14px;
+  padding: 28px 20px;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+
+  &:active {
+    transform: scale(0.99);
+    background: #1d82a4;
+  }
+
+  .card-titulo {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 6px;
+    color: #ffffff;
+  }
+
+  .card-subtitulo {
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+  }
+}
+
+.card-pedido-actual {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 22px 18px;
+
+  .pedido-folio {
+    font-size: 14px;
+    font-weight: 800;
+    color: #2b2b2b;
+    margin: 0 0 8px;
+  }
+
+  .pedido-estado {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.contenedor-ver-pedido {
+  text-align: center;
+  margin-top: 22px;
+
+  .link-ver-pedido {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-decoration: none;
+  }
+}
+
+/* Barra inferior blanca con los mismos iconos y acento azul */
+.tab-bar-blanca {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  background: #ffffff;
+  height: 62px;
+  border-top: 1px solid #e5e7eb;
+
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #9ca3af;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
+    transition: color 0.15s ease;
+
+    ion-icon {
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    &.activo {
+      color: #428cff;
+      border-bottom-color: #428cff;
+    }
+  }
+}

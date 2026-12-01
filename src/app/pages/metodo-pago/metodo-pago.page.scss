@@ -1,0 +1,266 @@
+.header-pipas {
+  border-bottom: 1px solid #e5e7eb;
+
+  ion-toolbar {
+    --background: #ffffff;
+    --color: #2b2b2b;
+    --min-height: 56px;
+  }
+
+  ion-back-button {
+    --color: #9ca3af;
+  }
+
+  .titulo-header {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-align: left;
+    padding-inline-start: 4px;
+  }
+}
+
+ion-content {
+  --background: #ffffff;
+}
+
+.contenedor-pago {
+  max-width: 390px;
+  margin: 0 auto;
+  padding: 12px 6px 28px;
+}
+
+.titulo-paso {
+  font-size: 18px;
+  font-weight: 800;
+  color: #2b2b2b;
+  margin: 6px 0 18px;
+}
+
+/* Tarjeta Total a pagar */
+.card-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+
+  .total-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .total-etiqueta {
+    font-size: 13px;
+    font-weight: 700;
+    color: #4b5563;
+  }
+
+  .total-detalle {
+    font-size: 12px;
+    color: #6b7280;
+  }
+
+  .total-monto {
+    font-size: 18px;
+    font-weight: 800;
+    color: #2396bd;
+  }
+}
+
+/* Tarjeta contenedor del método de pago */
+.card-metodo {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px 16px 20px;
+}
+
+.metodo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+
+  .metodo-titulo {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2b2b2b;
+    margin: 0;
+  }
+
+  .badge-seguro {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2b2b2b;
+    background: #eef6f8;
+    border: 1px solid #bdd8e0;
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+}
+
+/* Tabs TARJETA / EFECTIVO */
+.tabs-pago {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  margin-bottom: 18px;
+
+  .tab-pago {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    padding: 10px 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9ca3af;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &.activo {
+      color: #2396bd;
+      border-bottom-color: #2396bd;
+    }
+  }
+}
+
+.campo-grupo {
+  width: 100%;
+  margin-bottom: 14px;
+
+  .etiqueta {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b2b2b;
+    margin-bottom: 6px;
+  }
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.input-wireframe {
+  --background: #ffffff;
+  --border-color: #d1d5db;
+  --border-radius: 8px;
+  --border-width: 1px;
+  --highlight-color-focused: #8bb8c7;
+  --placeholder-color: #9ca3af;
+  --placeholder-opacity: 1;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-size: 14px;
+  color: #2b2b2b;
+  min-height: 44px;
+}
+
+.acciones-demo {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin: 4px 0 18px;
+
+  .link-demo {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &.azul {
+      color: #2396bd;
+    }
+
+    &.gris {
+      color: #6b7280;
+    }
+  }
+}
+
+.info-efectivo {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+
+  .efectivo-titulo {
+    font-size: 14px;
+    font-weight: 800;
+    color: #2b2b2b;
+    margin: 0 0 6px;
+  }
+
+  .efectivo-texto {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.45;
+    margin: 0;
+  }
+}
+
+.btn-primario-azul {
+  width: 100%;
+  --background: #bdd8e0;
+  --background-activated: #a9cad4;
+  --background-hover: #b2d1da;
+  --color: #2b2b2b;
+  --border-radius: 10px;
+  --box-shadow: none;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  height: 48px;
+  margin: 4px 0 0;
+}
+
+/* Barra inferior blanca con los mismos iconos */
+.tab-bar-blanca {
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  background: #ffffff;
+  height: 62px;
+  border-top: 1px solid #e5e7eb;
+
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #9ca3af;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    padding-top: 3px;
+    transition: color 0.15s ease;
+
+    ion-icon {
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+
+    &.activo {
+      color: #428cff;
+      border-bottom-color: #428cff;
+    }
+  }
+}

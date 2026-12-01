@@ -1,0 +1,119 @@
+:host {
+  background: #ffffff;
+  color: #2b2b2b;
+}
+
+.header-pipas {
+  border-bottom: 1px solid #e5e7eb;
+  background: #ffffff;
+
+  ion-toolbar {
+    --background: #ffffff;
+    --color: #2b2b2b;
+    --border-width: 0;
+  }
+
+  ion-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-align: left;
+  }
+
+  .btn-back {
+    --color: #9ca3af;
+    color: #9ca3af;
+  }
+}
+
+.content-blanco {
+  --background: #ffffff;
+  --color: #2b2b2b;
+}
+
+.contenedor-direcciones {
+  padding: 12px 4px;
+}
+
+.subtitulo-seccion {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2b2b2b;
+  margin: 0 0 18px;
+}
+
+.card-direccion {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 18px 16px;
+  margin-bottom: 18px;
+  min-height: 92px;
+  cursor: pointer;
+
+  .fila-alias {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+
+    ion-icon {
+      font-size: 16px;
+      color: #2b2b2b;
+    }
+
+    .alias-texto {
+      font-size: 14px;
+      font-weight: 700;
+      color: #2b2b2b;
+    }
+  }
+
+  .detalle-texto {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+.btn-agregar-azul {
+  --background: #1a94b8;
+  --background-activated: #157d9c;
+  --color: #ffffff;
+  --border-radius: 8px;
+  --box-shadow: none;
+  font-weight: 700;
+  text-transform: none;
+  height: 46px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.tab-bar-blanca {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 60px;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #374151;
+    font-size: 11px;
+    font-weight: 600;
+    gap: 4px;
+    cursor: pointer;
+    flex: 1;
+    height: 100%;
+
+    ion-icon {
+      font-size: 22px;
+      color: #2b2b2b;
+    }
+  }
+}

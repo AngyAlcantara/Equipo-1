@@ -1,0 +1,153 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/solicitar-cantidad" text="" [disabled]="cargando"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="titulo-header">Método de pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-pago">
+
+    <h2 class="titulo-paso">4. Pago del servicio</h2>
+
+    <!-- Tarjeta Total a pagar -->
+    <div class="card-total">
+      <div class="total-info">
+        <span class="total-etiqueta">Total a pagar</span>
+        <span class="total-detalle" *ngIf="litrosPedido > 0">
+          {{ litrosPedido | number }} litros
+        </span>
+      </div>
+      <span class="total-monto">${{ totalPagar | number:'1.2-2' }} MXN</span>
+    </div>
+
+    <!-- Tarjeta Selecciona cómo pagar -->
+    <div class="card-metodo">
+      <div class="metodo-header">
+        <h3 class="metodo-titulo">Selecciona cómo pagar</h3>
+        <span class="badge-seguro">Pago Seguro</span>
+      </div>
+
+      <!-- Selector TARJETA / EFECTIVO -->
+      <div class="tabs-pago">
+        <button
+          type="button"
+          class="tab-pago"
+          [class.activo]="metodoSeleccionado === 'tarjeta'"
+          (click)="metodoSeleccionado = 'tarjeta'">
+          TARJETA
+        </button>
+        <button
+          type="button"
+          class="tab-pago"
+          [class.activo]="metodoSeleccionado === 'efectivo'"
+          (click)="metodoSeleccionado = 'efectivo'">
+          EFECTIVO
+        </button>
+      </div>
+
+      <!-- Formulario TARJETA -->
+      <div *ngIf="metodoSeleccionado === 'tarjeta'" class="form-tarjeta">
+        <div class="campo-grupo">
+          <label class="etiqueta">Nombre del titular</label>
+          <ion-input
+            fill="outline"
+            placeholder="Nombre como aparece en la tarjeta"
+            [(ngModel)]="nombreTitular"
+            [disabled]="cargando"
+            class="input-wireframe">
+          </ion-input>
+        </div>
+
+        <div class="campo-grupo">
+          <label class="etiqueta">Número de tarjeta</label>
+          <ion-input
+            fill="outline"
+            type="tel"
+            maxlength="16"
+            placeholder="0000 0000 0000 0000"
+            [(ngModel)]="numeroTarjeta"
+            [disabled]="cargando"
+            class="input-wireframe">
+          </ion-input>
+        </div>
+
+        <div class="fila-doble">
+          <div class="campo-grupo">
+            <label class="etiqueta">Vencimiento</label>
+            <ion-input
+              fill="outline"
+              maxlength="5"
+              placeholder="MM/AA"
+              [(ngModel)]="vencimiento"
+              [disabled]="cargando"
+              class="input-wireframe">
+            </ion-input>
+          </div>
+
+          <div class="campo-grupo">
+            <label class="etiqueta">CVV</label>
+            <ion-input
+              fill="outline"
+              type="password"
+              maxlength="4"
+              placeholder="123"
+              [(ngModel)]="cvv"
+              [disabled]="cargando"
+              class="input-wireframe">
+            </ion-input>
+          </div>
+        </div>
+
+        <!-- Accesos rápidos de prueba -->
+        <div class="acciones-demo">
+          <button type="button" class="link-demo azul" (click)="llenarDemoValida()">
+            Demo tarjeta válida
+          </button>
+          <button type="button" class="link-demo gris" (click)="llenarDemoDeclinada()">
+            Demo declinada
+          </button>
+        </div>
+      </div>
+
+      <!-- Vista EFECTIVO -->
+      <div *ngIf="metodoSeleccionado === 'efectivo'" class="info-efectivo">
+        <p class="efectivo-titulo">Pago contra entrega</p>
+        <p class="efectivo-texto">
+          Pagarás <strong>${{ totalPagar | number:'1.2-2' }} MXN</strong> directamente al operador de la pipa al recibir el agua en tu domicilio.
+        </p>
+      </div>
+
+      <!-- Botón principal -->
+      <ion-button
+        expand="block"
+        (click)="confirmarYPagar()"
+        [disabled]="cargando"
+        class="btn-primario-azul">
+        <ion-spinner *ngIf="cargando" name="crescent" slot="start"></ion-spinner>
+        {{ cargando ? 'PROCESANDO PAGO...' : ('CONFIRMAR Y PAGAR $' + (totalPagar | number:'1.2-2')) }}
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca con los mismos iconos -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item activo" routerLink="/inicio">
+      <ion-icon name="home"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

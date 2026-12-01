@@ -1,0 +1,78 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/mis-pedidos"
+        text=""
+        icon="chevron-back-outline"
+        class="btn-back-pipas">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle del pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-blanco">
+  @if (cargando()) {
+    <div class="centro-spinner">
+      <ion-spinner name="crescent" style="color: #68b030;"></ion-spinner>
+    </div>
+  } @else if (pedido()) {
+    <div class="detalle-wrapper">
+      <h1 class="titulo-folio">
+        Pedido #{{ pedido()!.folio || pedido()!.id }}
+      </h1>
+
+      <!-- Tarjeta verde menta -->
+      <div class="card-resumen-verde">
+        <div class="litros-texto">{{ litrosFormateados() }}</div>
+        <div class="estado-texto">Estado: {{ estadoTexto() }}</div>
+      </div>
+
+      <h2 class="subtitulo-seccion">Seguimiento del pedido</h2>
+
+      <!-- Stepper vertical -->
+      <div class="stepper-container">
+        @for (paso of pasosSeguimiento; track paso.key; let i = $index; let last = $last) {
+          <div class="stepper-row">
+            <div class="stepper-indicator">
+              <span class="dot" [class.active]="i <= indicePasoActual()"></span>
+              @if (!last) {
+                <span class="line"></span>
+              }
+            </div>
+            <div class="stepper-label">
+              {{ paso.label }}
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Dirección de entrega -->
+      <div class="bloque-direccion">
+        <h3 class="titulo-direccion">Dirección de entrega</h3>
+        <p class="texto-direccion">
+          {{ pedido()!.direccion || 'Domicilio registrado' }}
+        </p>
+      </div>
+    </div>
+  }
+</ion-content>
+
+<!-- Barra inferior blanca igual al wireframe -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item" routerLink="/inicio">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Inicio</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>Pedidos</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person-outline"></ion-icon>
+      <span>Perfil</span>
+    </div>
+  </div>
+</ion-footer>

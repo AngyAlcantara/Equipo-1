@@ -1,0 +1,106 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="titulo-header">Solicitar pipa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-solicitar">
+
+    <h2 class="titulo-paso">1. Dirección de entrega</h2>
+
+    <div class="campo-grupo">
+      <label class="etiqueta">Nombre de quien recibe *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Nombre completo"
+        [(ngModel)]="nombreRecibe"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <div class="campo-grupo">
+      <label class="etiqueta">Teléfono *</label>
+      <ion-input
+        fill="outline"
+        type="tel"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="Número de contacto (10 dígitos)"
+        [(ngModel)]="telefono"
+        (ionInput)="limpiarTelefono($event)"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <div class="campo-grupo">
+      <label class="etiqueta">Colonia *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ej. Centro"
+        [(ngModel)]="colonia"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <div class="campo-grupo">
+      <label class="etiqueta">Calle *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ej. Av. Juárez"
+        [(ngModel)]="calle"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <div class="campo-grupo">
+      <label class="etiqueta">Número exterior (Opcional)</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ej. 124 o S/N (dejar vacío si no tiene)"
+        [(ngModel)]="numero"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <div class="campo-grupo">
+      <label class="etiqueta">Referencias *</label>
+      <ion-input
+        fill="outline"
+        placeholder="Ej. Entre calle Hidalgo y Morelos, casa blanca"
+        [(ngModel)]="referencias"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <ion-button
+      expand="block"
+      (click)="continuar()"
+      [disabled]="!formularioValido()"
+      class="btn-primario-azul">
+      CONTINUAR
+    </ion-button>
+
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca con los mismos iconos -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item activo" routerLink="/inicio">
+      <ion-icon name="home"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

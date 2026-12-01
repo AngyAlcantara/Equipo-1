@@ -1,0 +1,97 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/solicitar-fecha" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="titulo-header">Solicitar pipa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-solicitar">
+
+    <h2 class="titulo-paso">3. Cantidad de agua</h2>
+
+    <p class="pregunta-cantidad">¿Cuánta agua necesitas?</p>
+
+    <!-- Opciones con radio verde -->
+    <div
+      class="opcion-radio-card"
+      [class.seleccionado]="opcionSeleccionada === '5000'"
+      (click)="seleccionarOpcion('5000')">
+      <div class="radio-circulo">
+        <div class="radio-punto" *ngIf="opcionSeleccionada === '5000'"></div>
+      </div>
+      <span class="opcion-texto">5,000 litros</span>
+    </div>
+
+    <div
+      class="opcion-radio-card"
+      [class.seleccionado]="opcionSeleccionada === '10000'"
+      (click)="seleccionarOpcion('10000')">
+      <div class="radio-circulo">
+        <div class="radio-punto" *ngIf="opcionSeleccionada === '10000'"></div>
+      </div>
+      <span class="opcion-texto">10,000 litros</span>
+    </div>
+
+    <div
+      class="opcion-radio-card"
+      [class.seleccionado]="opcionSeleccionada === 'otra'"
+      (click)="seleccionarOpcion('otra')">
+      <div class="radio-circulo">
+        <div class="radio-punto" *ngIf="opcionSeleccionada === 'otra'"></div>
+      </div>
+      <span class="opcion-texto">Otra cantidad</span>
+    </div>
+
+    <!-- Input extra solo cuando elige "Otra cantidad" -->
+    <div class="campo-otra" *ngIf="opcionSeleccionada === 'otra'">
+      <ion-input
+        fill="outline"
+        type="number"
+        inputmode="numeric"
+        min="100"
+        placeholder="Mínimo 100 litros (ej. 3000)"
+        [(ngModel)]="otraCantidad"
+        (keydown)="evitarSignos($event)"
+        (ionInput)="limpiarCantidad($event)"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Tarjeta Resumen del pedido -->
+    <div class="card-resumen">
+      <p class="resumen-titulo">Resumen del pedido</p>
+      <p class="resumen-detalle">{{ textoResumen }}</p>
+    </div>
+
+    <ion-button
+      expand="block"
+      (click)="confirmarPedido()"
+      [disabled]="cargando || !cantidadValida"
+      class="btn-primario-azul">
+      <ion-spinner *ngIf="cargando" name="crescent" slot="start"></ion-spinner>
+      {{ cargando ? 'REGISTRANDO...' : 'CONFIRMAR PEDIDO' }}
+    </ion-button>
+
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item activo" routerLink="/inicio">
+      <ion-icon name="home"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

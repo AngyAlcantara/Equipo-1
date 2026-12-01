@@ -1,0 +1,68 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-blanco">
+  <!-- Avatar Circular -->
+  <div class="avatar-wrapper">
+    <div class="avatar-circulo">
+      <ion-icon name="person"></ion-icon>
+    </div>
+    <h2 class="nombre-perfil">{{ nombreUsuario }}</h2>
+  </div>
+
+  <!-- Lista de Opciones -->
+  <div class="perfil-menu">
+    <div class="perfil-item" (click)="navegar('/datos-personales')">
+      <div class="item-left">
+        <ion-icon name="person-outline"></ion-icon>
+        <span>Datos personales</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+    </div>
+
+    <div class="perfil-item" (click)="navegar('/mis-direcciones')">
+      <div class="item-left">
+        <ion-icon name="locate-outline"></ion-icon>
+        <span>Mis direcciones</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+    </div>
+
+    <div class="perfil-item" (click)="navegar('/cambiar-password')">
+      <div class="item-left">
+        <ion-icon name="keypad-outline"></ion-icon>
+        <span>Cambiar contraseña</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+    </div>
+
+    <div class="perfil-item" (click)="cerrarSesion()">
+      <div class="item-left">
+        <ion-icon name="return-up-back-outline"></ion-icon>
+        <span>Cerrar sesión</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="arrow"></ion-icon>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item" routerLink="/inicio">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item activo" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

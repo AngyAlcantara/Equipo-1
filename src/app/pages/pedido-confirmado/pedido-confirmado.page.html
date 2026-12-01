@@ -1,0 +1,50 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-title class="titulo-header">Confirmación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-confirmacion">
+
+    <div class="bloque-superior">
+      <!-- Círculo verde con palomita blanca -->
+      <div class="circulo-check">
+        <ion-icon name="checkmark-sharp"></ion-icon>
+      </div>
+
+      <h2 class="titulo-confirmado">¡Pedido solicitado!</h2>
+      <p class="subtitulo-confirmado">Tu pedido fue registrado correctamente.</p>
+      <p class="folio-pedido">Pedido #{{ folioPedido }}</p>
+    </div>
+
+    <div class="bloque-botones">
+      <ion-button expand="block" (click)="verPedido()" class="btn-primario-azul">
+        VER PEDIDO
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" routerLink="/inicio" class="btn-secundario-borde">
+        VOLVER AL INICIO
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item activo" routerLink="/inicio">
+      <ion-icon name="home"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

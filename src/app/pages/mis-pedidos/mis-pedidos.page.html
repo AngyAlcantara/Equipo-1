@@ -1,0 +1,78 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-title>Mis pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-blanco">
+  <!-- Botones de Filtro idénticos al wireframe: Todos / Activos -->
+  <div class="filtros-grid">
+    <button
+      type="button"
+      class="filtro-btn"
+      [class.activo]="filtroEstado === 'todos'"
+      (click)="cambiarFiltroEstado('todos')">
+      Todos
+    </button>
+    <button
+      type="button"
+      class="filtro-btn"
+      [class.activo]="filtroEstado === 'activos'"
+      (click)="cambiarFiltroEstado('activos')">
+      Activos
+    </button>
+  </div>
+
+  <!-- Estado de carga o vacío -->
+  @if (cargando) {
+    <div class="estado-centro">
+      <ion-spinner name="crescent" style="color: #68b030;"></ion-spinner>
+    </div>
+  } @else if (pedidosFiltrados.length === 0) {
+    <div class="estado-centro">
+      <p>No tienes pedidos registrados.</p>
+    </div>
+  } @else {
+    @for (pedido of pedidosFiltrados; track pedido.id) {
+      <div class="pedido-card" (click)="verDetalle(pedido)">
+        <div class="card-header-row">
+          <span class="pedido-titulo">Pedido #{{ pedido.folio }}</span>
+          <button
+            type="button"
+            class="btn-opciones"
+            (click)="abrirOpcionesPedido($event, pedido)"
+            aria-label="Opciones">
+            <ion-icon name="ellipsis-vertical"></ion-icon>
+          </button>
+        </div>
+
+        <div class="pedido-litros">
+          {{ obtenerDescripcionLitros(pedido) }}
+        </div>
+
+        <div class="pedido-estado">
+          <span class="status-dot" [class.verde]="esEstadoVerde(pedido.estado)"></span>
+          <span>{{ formatearEstado(pedido.estado) }}</span>
+        </div>
+      </div>
+    }
+  }
+</ion-content>
+
+<!-- Barra inferior blanca -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item" routerLink="/inicio">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item activo" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person-outline"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

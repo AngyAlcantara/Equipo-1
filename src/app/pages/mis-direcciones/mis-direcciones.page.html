@@ -1,0 +1,45 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/perfil" text="" icon="chevron-back-outline" class="btn-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mis direcciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-blanco">
+  <div class="contenedor-direcciones">
+    <h2 class="subtitulo-seccion">Direcciones guardadas</h2>
+
+    @for (dir of direcciones; track dir.id) {
+      <div class="card-direccion" (click)="eliminarDireccion(dir)">
+        <div class="fila-alias">
+          <ion-icon name="home-outline"></ion-icon>
+          <span class="alias-texto">{{ dir.alias }}</span>
+        </div>
+        <p class="detalle-texto">{{ dir.detalle }}</p>
+      </div>
+    }
+
+    <ion-button expand="block" class="btn-agregar-azul" (click)="agregarDireccion()">
+      + Agregar dirección
+    </ion-button>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item" routerLink="/inicio">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Inicio</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>Pedidos</span>
+    </div>
+    <div class="tab-item activo" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>Perfil</span>
+    </div>
+  </div>
+</ion-footer>

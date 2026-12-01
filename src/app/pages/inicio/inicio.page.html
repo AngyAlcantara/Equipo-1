@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-title class="titulo-header">Inicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-inicio">
+
+    <!-- Saludo dinámico con el nombre del usuario que inició sesión -->
+    <h1 class="saludo-usuario">Hola, {{ nombreUsuario }}!</h1>
+
+    <h2 class="subtitulo-seccion">¿Qué necesitas?</h2>
+
+    <!-- Tarjeta principal turquesa Solicitar Pipa -->
+    <div class="card-solicitar" routerLink="/solicitar-direccion">
+      <h3 class="card-titulo">Solicitar Pipa</h3>
+      <p class="card-subtitulo">Pide agua para tu domicilio</p>
+    </div>
+    <h2 class="subtitulo-seccion">Pedido actual</h2>
+
+    <!-- Tarjeta de Pedido actual -->
+    <div class="card-pedido-actual" *ngIf="pedidoActual; else sinPedido">
+      <p class="pedido-folio">Pedido #{{ pedidoActual.folio }}</p>
+      <p class="pedido-estado">Estado: {{ pedidoActual.estado }}</p>
+    </div>
+
+    <ng-template #sinPedido>
+      <div class="card-pedido-actual">
+        <p class="pedido-folio">Sin pedidos activos</p>
+        <p class="pedido-estado">Aún no tienes un pedido en curso</p>
+      </div>
+    </ng-template>
+
+    <div class="contenedor-ver-pedido" *ngIf="pedidoActual">
+      <a [routerLink]="['/detalle-pedido', pedidoActual.id]" class="link-ver-pedido">
+        Ver pedido
+      </a>
+    </div>
+
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca con los mismos iconos -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item activo" routerLink="/inicio">
+      <ion-icon name="home"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>

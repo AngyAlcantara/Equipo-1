@@ -1,0 +1,85 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" text="" [disabled]="cargando"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="titulo-header">Pipas Juárez</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-registro">
+
+    <h2 class="titulo-registro">CREAR CUENTA</h2>
+
+    <!-- Campo Nombre -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Nombre</label>
+      <ion-input 
+        fill="outline" 
+        placeholder="Ingrese su nombre"
+        [(ngModel)]="nombre"
+        [disabled]="cargando"
+        (keyup.enter)="crearCuenta()"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Campo Teléfono -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Teléfono</label>
+      <ion-input 
+        fill="outline" 
+        type="tel" 
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="Ingrese un número de teléfono"
+        [(ngModel)]="telefono"
+        [disabled]="cargando"
+        (keyup.enter)="crearCuenta()"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Campo Correo -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Correo</label>
+      <ion-input 
+        fill="outline" 
+        type="email" 
+        inputmode="email"
+        autocomplete="email"
+        placeholder="ejemplo@correo.com"
+        [(ngModel)]="correo"
+        [disabled]="cargando"
+        (keyup.enter)="crearCuenta()"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Campo Contraseña -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Contraseña</label>
+      <ion-input 
+        fill="outline" 
+        type="password" 
+        placeholder="Ingrese una contraseña"
+        [(ngModel)]="password"
+        [disabled]="cargando"
+        (keyup.enter)="crearCuenta()"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Botón Crear Cuenta -->
+    <ion-button 
+      expand="block" 
+      (click)="crearCuenta()" 
+      [disabled]="cargando"
+      class="btn-primario-azul">
+      <ion-spinner *ngIf="cargando" name="crescent" slot="start"></ion-spinner>
+      {{ cargando ? 'CREANDO CUENTA...' : 'CREAR CUENTA' }}
+    </ion-button>
+
+  </div>
+</ion-content>

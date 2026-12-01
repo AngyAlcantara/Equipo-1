@@ -1,0 +1,57 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/perfil" text="" icon="chevron-back-outline" class="btn-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Datos personales</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-blanco">
+  <div class="form-container">
+    <label class="label-pipas">Nombre</label>
+    <ion-input
+      class="input-wireframe"
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Nombre completo">
+    </ion-input>
+
+    <label class="label-pipas">Teléfono</label>
+    <ion-input
+      class="input-wireframe"
+      type="tel"
+      [(ngModel)]="telefono"
+      placeholder="Número de teléfono">
+    </ion-input>
+
+    <label class="label-pipas">Correo</label>
+    <ion-input
+      class="input-wireframe"
+      type="email"
+      [(ngModel)]="correo"
+      placeholder="Correo electrónico">
+    </ion-input>
+
+    <ion-button expand="block" class="btn-pipas-primary" (click)="guardarCambios()">
+      GUARDAR CAMBIOS
+    </ion-button>
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item" routerLink="/inicio">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Inicio</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>Pedidos</span>
+    </div>
+    <div class="tab-item activo" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>Perfil</span>
+    </div>
+  </div>
+</ion-footer>

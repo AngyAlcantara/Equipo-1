@@ -1,0 +1,62 @@
+<ion-header class="ion-no-border header-wireframe">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/solicitar-fecha" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumen del pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Tarjeta de Resumen del Pedido (estilo wireframe) -->
+  <div class="resumen-card">
+    <h2 class="resumen-titulo">Resumen del pedido</h2>
+    <p class="resumen-detalle">
+      {{ litrosFinales | number }} litros · {{ direccion || 'Dirección seleccionada' }}
+    </p>
+    <p class="resumen-detalle-sec">
+      Fecha: {{ fecha || 'Por definir' }} {{ horario ? '(' + horario + ')' : '' }}
+    </p>
+
+    <div class="desglose-costos">
+      <div class="fila-costo">
+        <span>Subtotal</span>
+        <span>{{ subtotal | currency:'MXN':'symbol':'1.2-2' }}</span>
+      </div>
+      <div class="fila-costo">
+        <span>IVA (16%)</span>
+        <span>{{ iva | currency:'MXN':'symbol':'1.2-2' }}</span>
+      </div>
+      <div class="fila-costo total">
+        <span>Total a pagar</span>
+        <span>{{ total | currency:'MXN':'symbol':'1.2-2' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón estilo wireframe -->
+  <button type="button" class="btn-confirmar-wireframe" (click)="irAMetodoPago()">
+    CONFIRMAR PEDIDO
+  </button>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <ion-toolbar>
+    <ion-segment value="inicio">
+      <ion-segment-button value="inicio" routerLink="/inicio">
+        <ion-icon name="home"></ion-icon>
+        <ion-label>Inicio</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="mis-pedidos" routerLink="/mis-pedidos">
+        <ion-icon name="clipboard-outline"></ion-icon>
+        <ion-label>Mis Pedidos</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="perfil" routerLink="/perfil">
+        <ion-icon name="person"></ion-icon>
+        <ion-label>Perfil</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-footer>

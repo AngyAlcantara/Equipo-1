@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-title class="titulo-header">Pipas Juárez</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-login">
+
+    <!-- Logo Circular -->
+    <div class="logo-circulo">
+      <img src="assets/icon/Logo de Pipas Juárez.png" alt="Logo Pipas Juárez" class="logo-login-img" />
+    </div>
+
+    <!-- Campo Correo / Teléfono -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Correo / Teléfono</label>
+      <ion-input 
+        fill="outline" 
+        placeholder="Ingrese su correo o teléfono"
+        [(ngModel)]="usuario"
+        [disabled]="cargando"
+        (keyup.enter)="iniciarSesion()"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Campo Contraseña -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Contraseña</label>
+      <ion-input 
+        fill="outline" 
+        type="password" 
+        placeholder="Ingrese su contraseña"
+        [(ngModel)]="password"
+        [disabled]="cargando"
+        (keyup.enter)="iniciarSesion()"
+        class="input-wireframe">
+      </ion-input>
+    </div>
+
+    <!-- Enlace Olvidaste contraseña centrado (sin checkbox como en el wireframe) -->
+    <div class="contenedor-olvido">
+      <a routerLink="/recuperar-password" class="texto-link">
+        ¿Olvidaste tu contraseña? Haz clic aquí
+      </a>
+    </div>
+
+    <!-- Botón Iniciar Sesión (Azul pastel relleno) -->
+    <ion-button 
+      expand="block" 
+      (click)="iniciarSesion()" 
+      [disabled]="cargando"
+      class="btn-primario-azul">
+      <ion-spinner *ngIf="cargando" name="crescent" slot="start"></ion-spinner>
+      {{ cargando ? 'VERIFICANDO...' : 'INICIAR SESIÓN' }}
+    </ion-button>
+
+    <!-- Registro -->
+    <p class="texto-cuenta">¿No tienes cuenta?</p>
+
+    <ion-button 
+      expand="block" 
+      fill="outline" 
+      routerLink="/registro" 
+      [disabled]="cargando"
+      class="btn-secundario-guinda">
+      CREAR CUENTA
+    </ion-button>
+
+  </div>
+</ion-content>

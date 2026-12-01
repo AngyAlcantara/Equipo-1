@@ -1,0 +1,84 @@
+<ion-header class="ion-no-border header-pipas">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/solicitar-direccion" text=""></ion-back-button>
+    </ion-buttons>
+    <ion-title class="titulo-header">Solicitar pipa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="contenedor-solicitar">
+
+    <h2 class="titulo-paso">2. Fecha y horario</h2>
+
+    <!-- Fecha de entrega con apertura de calendario -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Fecha de entrega</label>
+
+      <div
+        class="selector-fecha-wireframe"
+        id="abrir-calendario-fecha"
+        [class.con-valor]="fechaEntrega">
+        <span class="fecha-valor" *ngIf="fechaEntrega">{{ fechaFormateada }}</span>
+        <span class="fecha-placeholder" *ngIf="!fechaEntrega">DD / MM / AAAA</span>
+        <ion-icon name="calendar-outline" class="icono-calendario"></ion-icon>
+      </div>
+
+      <!-- Modal con el calendario visual -->
+      <ion-modal trigger="abrir-calendario-fecha" [keepContentsMounted]="true" class="modal-calendario-pipas">
+        <ng-template>
+          <ion-datetime
+            presentation="date"
+            locale="es-MX"
+            [min]="fechaMinima"
+            [value]="fechaEntrega || fechaMinima"
+            (ionChange)="seleccionarFecha($event)"
+            [showDefaultButtons]="true"
+            doneText="Aceptar"
+            cancelText="Cancelar">
+          </ion-datetime>
+        </ng-template>
+      </ion-modal>
+    </div>
+
+    <!-- Selecciona un horario -->
+    <div class="campo-grupo">
+      <label class="etiqueta">Selecciona un horario</label>
+
+      <div
+        class="opcion-radio-card"
+        *ngFor="let h of horarios"
+        [class.seleccionado]="horarioSeleccionado === h"
+        (click)="horarioSeleccionado = h">
+        <div class="radio-circulo">
+          <div class="radio-punto" *ngIf="horarioSeleccionado === h"></div>
+        </div>
+        <span class="opcion-texto">{{ h }}</span>
+      </div>
+    </div>
+
+    <ion-button expand="block" (click)="continuar()" class="btn-primario-azul">
+      CONTINUAR
+    </ion-button>
+
+  </div>
+</ion-content>
+
+<!-- Barra inferior blanca con los mismos iconos -->
+<ion-footer class="ion-no-border">
+  <div class="tab-bar-blanca">
+    <div class="tab-item activo" routerLink="/inicio">
+      <ion-icon name="home"></ion-icon>
+      <span>INICIO</span>
+    </div>
+    <div class="tab-item" routerLink="/mis-pedidos">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <span>PEDIDOS</span>
+    </div>
+    <div class="tab-item" routerLink="/perfil">
+      <ion-icon name="person"></ion-icon>
+      <span>PERFIL</span>
+    </div>
+  </div>
+</ion-footer>
